@@ -53,3 +53,9 @@ func interrupt(actor: Node, blackboard: Blackboard) -> void:
 	# Reset the cooldown when the branch changes
 	blackboard.set_value(cache_key, 0.0, str(actor.get_instance_id()))
 	super.interrupt(actor, blackboard)
+
+
+func get_class_name() -> Array[StringName]:
+	var classes := super()
+	classes.push_back(&"CooldownDecorator")
+	return classes
