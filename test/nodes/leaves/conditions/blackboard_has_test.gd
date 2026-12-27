@@ -63,3 +63,35 @@ func test_invalid_key_expression_wrong_format() -> void:
 
 	runner = scene_runner(blackboard_has)
 	assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+
+func test_invalid_key_expression_does_not_match_null_key() -> void:
+	blackboard_has.key = ""
+	blackboard.set_value(null, 42)
+	runner = scene_runner(blackboard_has)
+	await assert_error(func():
+		assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+	).is_success()
+
+
+func test_key_execution_error_reported_once_until_recovery() -> void:
+	blackboard_has.key = 'get_value("payload").foo'
+	runner = scene_runner(blackboard_has)
+
+	await assert_error(func():
+		assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+	).is_push_error(any_string())
+	await assert_error(func():
+		assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+	).is_success()
+
+	blackboard.set_value("payload", {"foo": KEY})
+	blackboard.set_value(KEY, 42)
+	assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.SUCCESS)
+
+	blackboard.erase_value("payload")
+	await assert_error(func():
+		assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+	).is_push_error(any_string())
+	await assert_error(func():
+		assert_that(blackboard_has.tick(actor, blackboard)).is_equal(BeehaveNode.FAILURE)
+	).is_success()
