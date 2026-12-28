@@ -62,5 +62,5 @@ func interrupt(actor: Node, blackboard: Blackboard) -> void:
 
 func get_class_name() -> Array[StringName]:
 	var classes := super()
-	classes.push_back(&"LimiterDecorator")
+	classes.push_back(&"RepeaterDecorator")
 	return classes

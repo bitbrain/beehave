@@ -55,3 +55,9 @@ func interrupt(actor: Node, blackboard: Blackboard) -> void:
 	blackboard.set_value(cache_key, 0.0, str(actor.get_instance_id()))
 	
 	super(actor, blackboard)
+
+
+func get_class_name() -> Array[StringName]:
+	var classes := super()
+	classes.push_back(&"DelayDecorator")
+	return classes

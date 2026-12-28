@@ -32,3 +32,9 @@ func tick(actor: Node, blackboard: Blackboard) -> int:
 
 	c.after_run(actor, blackboard)
 	return SUCCESS
+
+
+func get_class_name() -> Array[StringName]:
+	var classes := super()
+	classes.push_back(&"UntilFailDecorator")
+	return classes
